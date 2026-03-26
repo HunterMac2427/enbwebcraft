@@ -1,0 +1,23 @@
+name: Deploy to Cloudways
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Cloudways Access Token
+        id: auth
+        run: |
+          TOKEN=$(curl -s -X POST "https://api.cloudways.com/api/v1/oauth/access_token" \
+            -d "email=${{ secrets.CW_EMAIL }}&api_key=${{ secrets.CW_API_KEY }}" \
+            | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
+          echo "token=$TOKEN" >> $GITHUB_OUTPUT
+
+      - name: Pull Latest on Cloudways
+        run: |
+          curl -s -X POST "https://api.cloudways.com/api/v1/git/pull" \
+            -H "Authorization: Bearer ${{ steps.auth.outputs.token }}" \
+            -d "server_id=${{ secrets.CW_SERVER_ID }}&app_id=${{ secrets.CW_APP_ID }}&branch_name=master&deploy_path=wp-content/themes/enbwebcraft"

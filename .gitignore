@@ -1,0 +1,14 @@
+# Local preview builds
+_previews/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Original ChatGPT logo generation (keep LogoTransBG.png)
+ChatGPT Image*
